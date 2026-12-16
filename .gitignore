@@ -1,0 +1,7 @@
+# build intermediates (build.py regenerates them)
+*.inc
+corral.bin
+corral.sym
+__pycache__/
+# screenshots written by the tests
+test/out/

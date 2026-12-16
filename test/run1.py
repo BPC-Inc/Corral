@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,'.')
+from harness import TRS80
+import re, os
+os.makedirs('out', exist_ok=True)
+syms={m.group(1).lower():int(m.group(2),16) for m in (re.match(r"(\w+)\s+EQU\s+0([0-9A-F]+)H",l) for l in open('../corral.sym')) if m}
+t=TRS80('../corral.bin', syms['start'])
+t.key(); t.run(0.5)
+t.screenshot('out/title.png')
+print(t.text())
+t.key('enter'); t.run(0.1); t.key(); t.run(3)
+t.screenshot('out/start.png')
+print(t.text()[:64])
+def st(): return dict(px=t.mem(syms['px']),py=t.mem(syms['py']),draw=t.mem(syms['drawing']),dead=t.mem(syms['dead']),lives=t.mem(syms['lives']),pct=t.mem(syms['pct']))
+print(st())
+t.key('down'); t.run(0.6); print(st())
+t.key('left'); t.run(1.0); print(st())
+t.key('up'); t.run(1.5); print(st())
+t.key(); t.run(0.5); print(st())
+t.screenshot('out/fill1.png')
+print(t.text()[:64])
