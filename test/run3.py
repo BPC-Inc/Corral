@@ -1,0 +1,16 @@
+from common import *
+t = boot()
+f0 = t.mem(syms['frame']); t.run(1.0); print('fps', (t.mem(syms['frame']) - f0) % 256)
+place(t, 0, 110, 40); place(t, 1, 100, 20)
+t.key('left'); until(t, lambda s: s['px'] <= 40)
+t.key('down'); until(t, lambda s: s['py'] >= 25)
+t.key('left'); s = until(t, lambda s: s['drawing'] == 0 or s['dead']); print(s)
+print('stall (small region claimed)', stall(t)); print(st(t))
+# now cut the big remaining area: sparks on the right, cut vertically at x=70
+t.key('right'); until(t, lambda s: s['px'] >= 70 or s['dead'])
+t.key('up'); until(t, lambda s: s['py'] <= 3)
+t.key('right'); until(t, lambda s: s['px'] >= 75)
+place(t, 0, 115, 40); place(t, 1, 110, 15)
+t.key('down'); s = until(t, lambda s: s['py'] >= 10 or s['dead']); s = until(t, lambda s: s['drawing'] == 0 or s['dead']); print(s)
+print('stall (big region)', stall(t)); t.key(); t.run(0.2); print(st(t))
+print(t.text()[:64]); t.screenshot(S + 'fill4.png')
