@@ -6,6 +6,9 @@ os.makedirs(S, exist_ok=True)
 syms = {m.group(1).lower(): int(m.group(2), 16) for m in
         (re.match(r"(\w+)\s+EQU\s+0([0-9A-F]+)H", l) for l in open('../corral.sym')) if m}
 
+# extra time a lost life now takes: RESPAWNDLY frames before the next one
+RESPAWN = 1.3
+
 def boot():
     t = TRS80('../corral.bin', syms['start'])
     t.key(); t.run(0.3); t.key('enter'); t.run(0.1); t.key(); t.run(0.3)   # title -> directions

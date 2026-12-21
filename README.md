@@ -15,6 +15,10 @@ enclosed patch with no spark in it becomes yours. Claim 75% to clear the level.
   close the fence, and costs a life if it reaches you.
 * A **spark** (lit dot) touching your unfinished fence costs a life. So does
   running into your own fence.
+* After you lose a life the game waits about 1.3 seconds, then until you let
+  go of the arrow keys, before your next life starts (`RESPAWNDLY` in
+  `corral.asm` sets the wait). A key you were still holding when you died, or
+  one an emulator replays late, can't steer you straight into trouble.
 * From level 2, **rustlers** (a flickering `*` `+` `X`) prowl your land and follow its edges.
   Don't let one get next to you.
 * Points: 1 per cell claimed, plus a 500-point bonus per level and 100 more for
@@ -92,7 +96,7 @@ python3 build.py
 | Address | Contents |
 |---|---|
 | 5200h–52FFh | Pixel-addressing tables (page aligned); their spare bytes hold the high-score table, the file name and signature, and some variables |
-| 5300h–67E3h | Code, text, title picture (run-length packed) and variables |
+| 5300h–67F7h | Code, text, title picture (run-length packed) and variables |
 | 6800h–688Fh | Flood-fill work stack, 72 entries (map rows 0–1, which the game never reads) |
 | 6890h–68BFh | Enemy table |
 | 68C0h–68FFh | Z80 stack |
@@ -114,6 +118,7 @@ python3 run10.py  # P pause, H help, S sound
 python3 run11.py  # high scores on disk, with a fake DOS (fakedos.py)
 python3 run12.py  # dying leaves the sparks alone
 python3 run13.py  # rustler characters and spark dots never leave marks; splash unpacks exactly
+python3 run14.py  # after a lost life: a pause, and a held arrow can't steer the next life
 python3 test_flood.py   # flood fill vs. a reference, including overflow
 python3 verify_files.py
 ```
