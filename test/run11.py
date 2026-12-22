@@ -13,7 +13,7 @@ def play_to_hiscore(t, points, initials, answer=None):
     for life in range(3):
         place(t, 0, 120, 44); place(t, 1, 118, 40)
         t.key('down'); until(t, lambda s: s['drawing'] == 1, maxs=3); t.run(0.1)
-        t.key(); until(t, lambda s: s['dead'], maxs=5); t.run(1.5)
+        t.key(); until(t, lambda s: s['dead'], maxs=5); t.run(1.5 + RESPAWN * (life < 2))
     t.run(3.0)
     for ch in initials: tap(t, ch)
     t.key('enter'); t.run(0.15); t.key(); t.run(0.5)

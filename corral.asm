@@ -73,6 +73,8 @@ TARGET    equ 4064          ; 75% of INTERIOR
 FRAMEDLY  equ 1700          ; busy-wait per frame (tune for speed)
 FUSEDELAY equ 25            ; frames standing still before the fuse lights
 FUSERATE  equ 3             ; frames per fence cell the fuse burns
+RESPAWNDLY equ 50           ; frames to wait after losing a life, before
+                            ; the next one starts (then arrows must be up)
 
 STAT_SCORE equ VIDEO+6
 STAT_LEVEL equ VIDEO+23
@@ -267,6 +269,17 @@ dd4:      xor a
           jr z,gameover
           call redraw_all
           call status
+          ; give the player time to let go: wait, then wait for the
+          ; arrow keys to come up, so a key still held (or queued by an
+          ; emulator) doesn't steer the new life straight into trouble
+          ld b,RESPAWNDLY
+          call pause
+dd5:      call delay
+          ld a,(KEYROW6)
+          bit 2,a                     ; BREAK still quits
+          jp nz,title
+          and 78h                     ; UP DOWN LEFT RIGHT
+          jr nz,dd5
           jp mainloop
 
 gameover: call redraw_all
